@@ -62,3 +62,10 @@ python soar/auto_responder.py
 # 4. Run Hardened Security Control Tests
 python tests/test_security_controls.py
 ```
+
+
+---
+
+## Author
+**Anshul Sharma** — Penetration Tester · VAPT & SOC Analyst (Jaipur, India)  
+🌐 [Portfolio](https://anshulsharmaofficial001.github.io/) · 📄 [Resume](https://anshulsharmaofficial001.github.io/resume.html) · 💼 [LinkedIn](https://www.linkedin.com/in/anshulsharma-7461873a1) · 🛡️ [TryHackMe](https://tryhackme.com/p/anshulsharma5486) · 📸 [Instagram](https://www.instagram.com/itz_anshpandit_/)
