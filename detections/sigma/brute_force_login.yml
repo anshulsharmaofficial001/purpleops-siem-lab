@@ -1,0 +1,22 @@
+title: Repeated Failed Login Brute Force
+id: 7a1d4c10-1b22-4a9e-9c01-100000000001
+status: experimental
+description: Detects multiple failed authentication attempts from a single source IP against CorpPortal.
+author: Anshul Sharma
+date: 2026/12/16
+references:
+  - https://attack.mitre.org/techniques/T1110/
+logsource:
+  product: corp-portal
+  service: web
+detection:
+  selection:
+    event: login_failed
+  timeframe: 15m
+  condition: selection | count() by src_ip >= 5
+falsepositives:
+  - Users mistyping passwords repeatedly
+level: medium
+tags:
+  - attack.credential_access
+  - attack.t1110

@@ -1,0 +1,51 @@
+<dashboard version="1.1" theme="dark">
+  <label>PurpleOps Executive SOC Dashboard</label>
+  <description>Real-time Purple Team telemetry, MITRE ATT&amp;CK detections, and SOAR containment view.</description>
+  <row>
+    <panel>
+      <title>Total Security Events by Type</title>
+      <chart>
+        <search>
+          <query>index=main service="corp-portal" | stats count by event</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+        <option name="charting.chart">bar</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Top Attacking Source IPs</title>
+      <chart>
+        <search>
+          <query>index=main severity IN ("medium","high","critical") | stats count by src_ip | sort - count</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+        <option name="charting.chart">pie</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Critical Threat Timeline (Command Exec, C2, Exfil)</title>
+      <chart>
+        <search>
+          <query>index=main event IN ("command_exec","c2_beacon","data_exfil") | timechart span=1m count by event</query>
+          <earliest>-60m@m</earliest>
+          <latest>now</latest>
+        </search>
+        <option name="charting.chart">line</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>SOAR Automated IP Blocks</title>
+      <table>
+        <search>
+          <query>index=main event="soar_ip_blocked" OR event="blocked_request" | table _time, event, src_ip, blocked_ip, reason</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+      </table>
+    </panel>
+  </row>
+</dashboard>

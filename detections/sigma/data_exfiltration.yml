@@ -1,0 +1,22 @@
+title: Outbound Data Exfiltration Attempt
+id: 7a1d4c10-1b22-4a9e-9c04-100000000004
+status: experimental
+description: Detects outbound data transfer to /exfil endpoint exceeding baseline threshold.
+author: Anshul Sharma
+date: 2026/12/16
+references:
+  - https://attack.mitre.org/techniques/T1041/
+logsource:
+  product: corp-portal
+  service: web
+detection:
+  selection:
+    event: data_exfil
+    bytes_sent|gt: 20
+  condition: selection
+falsepositives:
+  - None expected on unauthenticated external endpoint
+level: critical
+tags:
+  - attack.exfiltration
+  - attack.t1041

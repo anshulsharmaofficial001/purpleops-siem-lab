@@ -1,0 +1,30 @@
+services:
+  target-app:
+    build: ./target-app
+    container_name: purpleops-target
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./target-app/logs:/app/logs
+    restart: unless-stopped
+
+  splunk:
+    image: splunk/splunk:latest
+    container_name: purpleops-splunk
+    platform: linux/amd64
+    environment:
+      - SPLUNK_GENERAL_TERMS=--accept-sgt-current-at-splunk-com
+      - SPLUNK_START_ARGS=--accept-license
+      - SPLUNK_PASSWORD=PurpleOpsAdmin@2026
+    ports:
+      - "8001:8000"   # Splunk Web UI
+      - "8089:8089"   # Splunk REST API (for purple_runner & SOAR)
+    volumes:
+      - ./target-app/logs:/var/log/purpleops:ro
+      - splunk-var:/opt/splunk/var
+    depends_on:
+      - target-app
+    restart: unless-stopped
+
+volumes:
+  splunk-var:

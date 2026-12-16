@@ -1,0 +1,51 @@
+{
+  "name": "PurpleOps SIEM Lab Coverage",
+  "versions": {
+    "attack": "15",
+    "navigator": "4.5",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "MITRE ATT&CK detection coverage verified in Splunk SIEM (100% post-engineering)",
+  "filters": {
+    "platforms": ["Linux", "Containers", "Network"]
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "showID": true,
+    "showName": true
+  },
+  "techniques": [
+    {
+      "techniqueID": "T1110",
+      "color": "#2ecc71",
+      "score": 100,
+      "comment": "DET-01: Brute-force login detected (>=5 failed attempts / 15m)"
+    },
+    {
+      "techniqueID": "T1190",
+      "color": "#2ecc71",
+      "score": 100,
+      "comment": "DET-02: OS Command Injection on /ping detected & SOAR blocked"
+    },
+    {
+      "techniqueID": "T1552",
+      "color": "#2ecc71",
+      "score": 100,
+      "comment": "DET-02: .env credential access attempt detected & SOAR blocked"
+    },
+    {
+      "techniqueID": "T1071",
+      "color": "#2ecc71",
+      "score": 100,
+      "comment": "DET-03: C2 HTTP beaconing pattern detected & SOAR blocked"
+    },
+    {
+      "techniqueID": "T1041",
+      "color": "#2ecc71",
+      "score": 100,
+      "comment": "DET-04: Data exfiltration burst (>20 bytes) detected & SOAR blocked"
+    }
+  ]
+}

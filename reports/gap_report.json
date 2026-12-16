@@ -1,0 +1,35 @@
+{
+  "coverage_percent": 100.0,
+  "detected": 4,
+  "total": 4,
+  "results": [
+    {
+      "id": "DET-01",
+      "mitre": "T1110",
+      "name": "Brute Force Login Attempt",
+      "status": "DETECTED",
+      "hits": 1
+    },
+    {
+      "id": "DET-02",
+      "mitre": "T1190 / T1552",
+      "name": "OS Command Injection & Secret Access",
+      "status": "DETECTED",
+      "hits": 5
+    },
+    {
+      "id": "DET-03",
+      "mitre": "T1071",
+      "name": "C2 HTTP Beaconing Pattern",
+      "status": "DETECTED",
+      "hits": 1
+    },
+    {
+      "id": "DET-04",
+      "mitre": "T1041",
+      "name": "Data Exfiltration Spike",
+      "status": "DETECTED",
+      "hits": 1
+    }
+  ]
+}

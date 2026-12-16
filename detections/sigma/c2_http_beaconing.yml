@@ -1,0 +1,22 @@
+title: Suspicious C2 HTTP Beaconing Pattern
+id: 7a1d4c10-1b22-4a9e-9c03-100000000003
+status: experimental
+description: Detects repeated periodic HTTP callbacks to /beacon endpoint indicating C2 implant activity.
+author: Anshul Sharma
+date: 2026/12/16
+references:
+  - https://attack.mitre.org/techniques/T1071/001/
+logsource:
+  product: corp-portal
+  service: web
+detection:
+  selection:
+    event: c2_beacon
+  timeframe: 15m
+  condition: selection | count() by src_ip, agent_id >= 3
+falsepositives:
+  - Legitimate health-check agents if misconfigured
+level: high
+tags:
+  - attack.command_and_control
+  - attack.t1071

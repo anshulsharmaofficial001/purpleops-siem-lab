@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+target-app/logs/*.log
+soar/incidents.log

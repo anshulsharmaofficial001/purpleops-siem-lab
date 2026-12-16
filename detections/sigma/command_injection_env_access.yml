@@ -1,0 +1,30 @@
+title: OS Command Injection and Environment Secret Access
+id: 7a1d4c10-1b22-4a9e-9c02-100000000002
+status: experimental
+description: Detects command injection characters or sensitive .env file access in /ping diagnostic input.
+author: Anshul Sharma
+date: 2026/12/16
+references:
+  - https://attack.mitre.org/techniques/T1190/
+  - https://attack.mitre.org/techniques/T1552/
+logsource:
+  product: corp-portal
+  service: web
+detection:
+  selection:
+    event: command_exec
+    input_host|contains:
+      - ';'
+      - '&&'
+      - '|'
+      - 'cat '
+      - '.env'
+  condition: selection
+falsepositives:
+  - None expected in normal IP/hostname ping input
+level: critical
+tags:
+  - attack.initial_access
+  - attack.t1190
+  - attack.credential_access
+  - attack.t1552
