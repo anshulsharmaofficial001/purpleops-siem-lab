@@ -67,5 +67,5 @@ python tests/test_security_controls.py
 ---
 
 ## Author
-**Anshul Sharma** — Ethical Hacker · Penetration Tester · VAPT & SOC Analyst (Jaipur, India)  
-🌐 [Official Portfolio](https://anshulsharmaofficial001.github.io/) · 👤 [Profile](https://anshulsharmaofficial001.github.io/about-anshul-sharma.html) · 📝 [PurpleOps write-up](https://anshulsharmaofficial001.github.io/purpleops-siem-lab.html) · 📄 [Resume](https://anshulsharmaofficial001.github.io/resume.html) · 💼 [LinkedIn](https://www.linkedin.com/in/anshulsharma-7461873a1) · 🛡️ [TryHackMe](https://tryhackme.com/p/anshulsharma5486)
+**Anshul Sharma** — Ethical Hacker · Penetration Tester · SOC Analyst | Jaipur, Rajasthan, India  
+🌐 [Official Portfolio](https://anshulsharmaofficial001.github.io/) · 👤 [Profile](https://anshulsharmaofficial001.github.io/about-anshul-sharma.html) · 📝 [PurpleOps write-up](https://anshulsharmaofficial001.github.io/purpleops-siem-lab.html) · ✍️ [DEV.to](https://dev.to/anshulsharmaofficial) · 📄 [Resume](https://anshulsharmaofficial001.github.io/resume.html) · 💼 [LinkedIn](https://www.linkedin.com/in/anshulsharma-7461873a1) · 🛡️ [TryHackMe](https://tryhackme.com/p/anshulsharma5486)
